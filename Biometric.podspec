@@ -11,10 +11,15 @@ Pod::Spec.new do |s|
   s.authors      = package["author"]
 
   s.platforms    = { :ios => min_ios_version_supported }
-  s.source       = { :git => "https://github.com/shivamsaini27/react-native-biometric.git", :tag => "#{s.version}" }
+  s.source       = { :git => "https://github.com/intellij-Shivam/react-native-biometric.git", :tag => "#{s.version}" }
 
   s.source_files = "ios/**/*.{h,m,mm,swift,cpp}"
   s.private_header_files = "ios/**/*.h"
+  s.frameworks = "LocalAuthentication", "Security"
+  s.swift_version = "5.9"
+  s.pod_target_xcconfig = {
+    "DEFINES_MODULE" => "YES",
+  }
 
   install_modules_dependencies(s)
 end

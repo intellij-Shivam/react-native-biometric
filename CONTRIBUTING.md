@@ -99,3 +99,12 @@ When you're sending a pull request:
 - Review the documentation to make sure it looks good.
 - Follow the pull request template when opening a pull request.
 - For pull requests that change the API or implementation, discuss with maintainers first by opening an issue.
+- For pull requests that change the API or implementation, discuss with maintainers first by opening an issue.
+
+## Known issue: repository path with spaces
+
+React Native 0.85's prebuilt-core pod scripts (`rncore.rb` / `rndependencies.rb`) crash during `pod install` when the repository path contains a space (`URI::File.build` raises "bad component"). If this repo lives in a path with spaces, either:
+
+- move/rename the checkout to a space-free path (recommended), or
+- patch `example/node_modules/react-native/scripts/cocoapods/{rncore,rndependencies}.rb` to wrap the tarball path in `URI::DEFAULT_PARSER.escape(...)` (and keep the patch with `patch-package`), or
+- build React Native from source with `RCT_USE_PREBUILT_RNCORE=0 pod install` (slow).

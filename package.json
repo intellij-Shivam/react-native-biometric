@@ -1,7 +1,7 @@
 {
   "name": "react-native-biometric",
   "version": "0.1.0",
-  "description": "Secure biometric authentication for React Native's New Architecture. Hardware-backed signing, consistent cross-platform crypto, and honest typed error codes. The maintained successor to react-native-biometrics.",
+  "description": "Biometric authentication for React Native — Face ID, Touch ID, Optic ID, and Android fingerprint/face unlock via BiometricPrompt. Hardware-backed signing (Secure Enclave, StrongBox, Keystore), New Architecture TurboModule, consistent cross-platform crypto and typed error codes.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
@@ -36,23 +36,48 @@
     "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build lib",
     "prepare": "bob build",
     "typecheck": "tsc",
-    "lint": "eslint \"**/*.{js,ts,tsx}\""
+    "lint": "eslint \"**/*.{js,ts,tsx}\"",
+    "test": "jest"
   },
   "keywords": [
     "react-native",
+    "biometrics",
+    "biometric",
+    "biometric-authentication",
+    "react-native-biometrics",
+    "face-id",
+    "faceid",
+    "touch-id",
+    "touchid",
+    "optic-id",
+    "fingerprint",
+    "face-unlock",
+    "biometric-prompt",
+    "local-authentication",
+    "turbomodule",
+    "new-architecture",
+    "secure-enclave",
+    "strongbox",
+    "keystore",
+    "keychain",
+    "ecdsa",
+    "signing",
+    "passwordless",
+    "authentication",
+    "expo",
     "ios",
     "android"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shivamsaini27/react-native-biometric.git"
+    "url": "git+https://github.com/intellij-Shivam/react-native-biometric.git"
   },
-  "author": "Shivam Saini <shivam27saini@icloud.com> (https://github.com/shivamsaini27)",
+  "author": "Shivam Saini <shivam27saini@icloud.com> (https://github.com/intellij-Shivam)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/shivamsaini27/react-native-biometric/issues"
+    "url": "https://github.com/intellij-Shivam/react-native-biometric/issues"
   },
-  "homepage": "https://github.com/shivamsaini27/react-native-biometric#readme",
+  "homepage": "https://github.com/intellij-Shivam/react-native-biometric#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
@@ -62,12 +87,15 @@
     "@eslint/js": "^10.0.1",
     "@react-native/babel-preset": "0.85.0",
     "@react-native/eslint-config": "0.85.0",
+    "@types/jest": "^29.5.14",
     "@types/react": "^19.2.0",
+    "babel-jest": "^29.7.0",
     "del-cli": "^7.0.0",
     "eslint": "^9.39.4",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-ft-flow": "^3.0.11",
     "eslint-plugin-prettier": "^5.5.6",
+    "jest": "^29.7.0",
     "prettier": "^3.8.3",
     "react": "19.2.3",
     "react-native": "0.85.0",
@@ -123,5 +151,14 @@
       "eslint"
     ],
     "version": "0.63.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/src/**/__tests__/**/*.test.ts"
+    ],
+    "transform": {
+      "^.+\\.(js|ts|tsx)$": "babel-jest"
+    }
   }
 }
