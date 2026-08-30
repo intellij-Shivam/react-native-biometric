@@ -16,9 +16,9 @@ A step-by-step walkthrough for integrating `react-native-biometric` into a real 
 ## 1. Install
 
 ```sh
-npm install react-native-biometric
+npm install @intellij-shivam/react-native-biometric
 # or
-yarn add react-native-biometric
+yarn add @intellij-shivam/react-native-biometric
 
 cd ios && pod install
 ```
@@ -54,7 +54,7 @@ Rule of thumb: **if the "success" travels to a backend, it must be Flow B.** A c
 ## 3. Flow A — gate UI with a prompt
 
 ```tsx
-import { getBiometrics, authenticate } from 'react-native-biometric';
+import { getBiometrics, authenticate } from '@intellij-shivam/react-native-biometric';
 
 async function unlockNotes(): Promise<boolean> {
   // 1. Check capabilities first — so you can render the right button label
@@ -121,7 +121,7 @@ Two phases: **enrollment** (once, after the user logs in normally) and **login**
 ### Client — enrollment (run while the user has a normal session)
 
 ```ts
-import { createSigningKey } from 'react-native-biometric';
+import { createSigningKey } from '@intellij-shivam/react-native-biometric';
 
 async function enableBiometricLogin(api: Api) {
   const key = await createSigningKey();       // ec256, biometryCurrentSet — the right defaults
@@ -138,7 +138,7 @@ This is **silent on both platforms** — no prompt appears until signing. If it 
 ### Client — login
 
 ```ts
-import { sign, createSigningKey } from 'react-native-biometric';
+import { sign, createSigningKey } from '@intellij-shivam/react-native-biometric';
 
 async function biometricLogin(api: Api): Promise<Session | null> {
   const { nonce } = await api.get('/challenge');
@@ -253,7 +253,7 @@ Every failure carries one of these codes — resolved (`{ success: false, code }
 Mock the JS API (it's plain functions), and drive both branches of the discriminated union:
 
 ```ts
-jest.mock('react-native-biometric', () => ({
+jest.mock('@intellij-shivam/react-native-biometric', () => ({
   authenticate: jest.fn(),
   sign: jest.fn(),
 }));

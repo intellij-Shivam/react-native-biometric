@@ -17,7 +17,7 @@ import {
   sign,
   BiometricError,
   type BiometricsInfo,
-} from 'react-native-biometric';
+} from '@intellij-shivam/react-native-biometric';
 
 function Button({
   label,

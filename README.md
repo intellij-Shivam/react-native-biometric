@@ -31,9 +31,9 @@ A TurboModule built in **Swift** and **Kotlin** on the modern platform APIs (`Lo
 ## Installation
 
 ```sh
-npm install react-native-biometric
+npm install @intellij-shivam/react-native-biometric
 # or
-yarn add react-native-biometric
+yarn add @intellij-shivam/react-native-biometric
 ```
 
 ```sh
@@ -61,7 +61,7 @@ import {
   authenticate,
   createSigningKey,
   sign,
-} from 'react-native-biometric';
+} from '@intellij-shivam/react-native-biometric';
 
 // 1. What can this device do?
 const info = await getBiometrics();

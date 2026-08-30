@@ -1,5 +1,5 @@
 {
-  "name": "react-native-biometric",
+  "name": "@intellij-shivam/react-native-biometric",
   "version": "0.1.0",
   "description": "Biometric authentication for React Native — Face ID, Touch ID, Optic ID, and Android fingerprint/face unlock via BiometricPrompt. Hardware-backed signing (Secure Enclave, StrongBox, Keystore), New Architecture TurboModule, consistent cross-platform crypto and typed error codes.",
   "main": "./lib/module/index.js",
@@ -79,7 +79,8 @@
   },
   "homepage": "https://github.com/intellij-Shivam/react-native-biometric#readme",
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "devDependencies": {
     "@eslint/compat": "^2.1.0",

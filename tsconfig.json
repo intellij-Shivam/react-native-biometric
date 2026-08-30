@@ -2,7 +2,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
-      "react-native-biometric": [
+      "@intellij-shivam/react-native-biometric": [
         "./src/index"
       ]
     },
